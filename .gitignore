@@ -1,0 +1,16 @@
+# Maven build output
+target/
+.mvn/
+
+# Local H2 database files
+data/
+
+# IDE & OS files
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SupremeAI — Multi-Model Intelligence</title>
+	<link rel="icon" type="image/png" href="/images/logo-icon.png">
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+	<div class="app-shell">
+		<aside id="sidebar" class="sidebar">
+			<div class="sidebar-top">
+			    <div class="brand">
+			        <img src="/images/logo-banner.png" alt="SupremeAI" class="brand-logo" onerror="this.style.display='none'">
+			        <div>
+			            <h1>SupremeAI</h1>
+			            <span class="badge">v1.0 Orchestrator</span>
+			        </div>
+			    </div>
+			    <div class="sidebar-window-btns">
+			        <button id="maximizeSidebarBtn" class="btn-icon-sm" title="Maximize History Width">⤢</button>
+			        <button id="minimizeSidebarBtn" class="btn-icon-sm" title="Minimize History">✕</button>
+			    </div>
+			</div>
+			<p class="sidebar-slogan">Always With You, Always For You...!</p>
+
+			<button id="newChatBtn" class="btn-primary">+ New Chat</button>
+
+			<div class="section-label">
+				<span>Recent Chats</span>
+				<span id="chatCount" class="pill-count">0</span>
+			</div>
+			<div id="sessionList" class="session-list"></div>
+
+			<div class="rag-box">
+				<div class="section-label">
+					<span>Knowledge Base (RAG)</span>
+					<span id="ragCount" class="pill-count">0</span>
+				</div>
+				<textarea id="ragInput" placeholder="Paste notes, docs, or code context here..."></textarea>
+				<div class="rag-actions">
+					<button id="addRagBtn" class="btn-secondary">Add Context</button>
+					<button id="clearRagBtn" class="btn-ghost">Clear</button>
+				</div>
+			</div>
+		</aside>
+
+		<main class="chat-area">
+			<header class="topbar">
+			    <div class="controls">
+			        <button id="toggleSidebarBtn" class="btn-icon" title="Show / Hide History Sidebar">☰</button>
+			        <label>Mode:
+			            <select id="modeSelect">
+			                <option value="AUTO">Auto-Route (Smart)</option>
+			                <option value="DEEP_THINK">Deep Think</option>
+			                <option value="CODE_MASTER">Code Master</option>
+			                <option value="CREATIVE_STUDIO">Creative Studio</option>
+			                <option value="FAST_CHAT">Fast Chat</option>
+			            </select>
+			        </label>
+			        <label>Engine:
+			            <select id="providerSelect">
+			                <option value="GEMINI" selected>Gemini API</option>
+			                <option value="OLLAMA">Ollama (Local LLM)</option>
+			                <option value="DEMO">Demo Mode (Offline)</option>
+			            </select>
+			        </label>
+			    </div>
+			    <div class="topbar-right">
+			        <button id="themeToggleBtn" class="btn-theme" title="Switch Day / Night Mode">☀️ Day Mode</button>
+			        <div class="status-pill"><span class="dot"></span> System Ready</div>
+			    </div>
+			</header>
+
+			<section id="messages" class="messages">
+			    <div class="welcome">
+			        <img src="/images/logo-banner.png" alt="SupremeAI" class="welcome-logo" onerror="this.style.display='none'">
+			        <p class="welcome-slogan">Always With You, Always For You...!</p>
+			        <h2>Welcome to <span>SupremeAI</span></h2>
+			        <p>Multi-Model Routing • Persistent Memory • Custom RAG Knowledge Base</p>
+			        <div class="quick-prompts">
+			            <button class="chip" onclick="usePrompt('Write a clean Java Spring Boot REST controller')">⚡ Spring Boot Code</button>
+			            <button class="chip" onclick="usePrompt('Explain Microservices vs Monolithic architecture')">🧠 Deep Analysis</button>
+			            <button class="chip" onclick="usePrompt('Summarize my Knowledge Base notes')">📄 Query RAG Docs</button>
+			        </div>
+			    </div>
+			</section>
+
+			<footer class="composer">
+				<textarea id="promptInput" rows="1"
+					placeholder="Ask SupremeAI anything... (Shift+Enter for new line)"></textarea>
+				<button id="sendBtn" class="btn-send">Send</button>
+			</footer>
+		</main>
+	</div>
+	<script src="/app.js"></script>
+</body>
+
+</html>
